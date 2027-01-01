@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1014">
+  <meta name="description" content="XO CLUB — A minimal dark gaming Tic Tac Toe experience designed & developed by Sun.">
+  <title>XO CLUB — Tic Tac Toe by Sun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <!-- Header with Top-Left Clickable Logo -->
+  <header class="site-header">
+    <div class="brand">
+      <button
+        class="logo-trigger"
+        id="logoTrigger"
+        type="button"
+        title="Click to set logo.jpg"
+        aria-label="Sun profile logo. Click to set logo.jpg"
+      >
+        <img
+          class="brand-logo"
+          id="brandLogo"
+          src="./logo.jpg"
+          alt="Sun logo"
+        >
+        <span class="brand-fallback" id="brandFallback" aria-hidden="true">S<span>.</span></span>
+        <span class="logo-overlay" aria-hidden="true">Load</span>
+      </button>
+      <input type="file" id="logoFileInput" accept="image/*" hidden>
+
+      <div class="brand-copy">
+        <span class="brand-name">XO <span>/</span> CLUB</span>
+        <span class="brand-caption">Tic Tac Toe by Sun</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <span class="dev-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="dev-prefix">Crafted by</span> <strong>Sun Wasif</strong>
+      </span>
+      <button class="help-button" id="helpButton" type="button" aria-label="How to play and keyboard shortcuts" title="How to play">?</button>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Game Area -->
+  <main id="top">
+    <section class="game-column" aria-label="Tic Tac Toe game board">
+      <div class="intro">
+        <div class="eyebrow">The match is on</div>
+        <h1>Think ahead. <span class="accent">Make your move.</span></h1>
+      </div>
+
+      <div class="match-toolbar">
+        <div class="turn-status" id="turnStatus" aria-live="polite">
+          <span class="turn-dot" id="turnDot">×</span>
+          <span id="turnText">Your turn</span>
+        </div>
+        <span class="round-meta" id="roundLabel">ROUND 01</span>
+      </div>
+
+      <div class="board-shell">
+        <div class="board" id="board" role="group" aria-label="Tic Tac Toe 3 by 3 board">
+          <button class="cell" type="button" data-index="0" aria-label="Top left, empty"></button>
+          <button class="cell" type="button" data-index="1" aria-label="Top center, empty"></button>
+          <button class="cell" type="button" data-index="2" aria-label="Top right, empty"></button>
+          <button class="cell" type="button" data-index="3" aria-label="Middle left, empty"></button>
+          <button class="cell" type="button" data-index="4" aria-label="Center, empty"></button>
+          <button class="cell" type="button" data-index="5" aria-label="Middle right, empty"></button>
+          <button class="cell" type="button" data-index="6" aria-label="Bottom left, empty"></button>
+          <button class="cell" type="button" data-index="7" aria-label="Bottom center, empty"></button>
+          <button class="cell" type="button" data-index="8" aria-label="Bottom right, empty"></button>
+        </div>
+      </div>
+
+      <div class="board-bottom">
+        <span class="board-hint" id="boardHint">You are X · Computer is O</span>
+        <div class="micro-actions">
+          <button class="micro-button" id="undoButton" type="button" disabled title="Undo last move (U)">↶ <span>Undo</span></button>
+          <button class="micro-button" id="soundButton" type="button" aria-pressed="false" title="Toggle sound (M)">♪ <span id="soundLabel">Sound off</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings & Scoreboard Control Panel -->
+    <aside class="control-panel" aria-label="Game settings and scoreboard">
+      <section aria-labelledby="setupHeading">
+        <h2 class="section-heading" id="setupHeading">Game Mode</h2>
+        <div class="mode-selector" role="group" aria-label="Choose game mode">
+          <button class="mode-button active" id="cpuMode" type="button" aria-pressed="true">vs Computer</button>
+          <button class="mode-button" id="pvpMode" type="button" aria-pressed="false">2 Players</button>
+        </div>
+        <div class="difficulty-line" id="difficultyLine">
+          <label class="field-label" for="difficulty">Computer Level</label>
+          <select class="difficulty-select" id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Unbeatable</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="panel-divider"></div>
+
+      <section aria-labelledby="scoreHeading">
+        <h2 class="section-heading" id="scoreHeading">Match Scoreboard</h2>
+        <div class="score-grid">
+          <div class="score-card x-card">
+            <div class="score-top">
+              <span class="score-label" id="xLabel">You · X</span>
+              <span class="score-symbol">×</span>
+            </div>
+            <div class="score-value" id="xScore">0</div>
+            <div class="score-sub">Wins</div>
+          </div>
+
+          <div class="score-card o-card">
+            <div class="score-top">
+              <span class="score-label" id="oLabel">Computer · O</span>
+              <span class="score-symbol">○</span>
+            </div>
+            <div class="score-value" id="oScore">0</div>
+            <div class="score-sub">Wins</div>
+          </div>
+
+          <div class="score-card draw-card">
+            <div>
+              <div class="score-label">Draws</div>
+              <div class="score-sub">Tied rounds</div>
+            </div>
+            <div class="score-value" id="drawScore">0</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="panel-divider"></div>
+
+      <button class="primary-button" id="newRoundButton" type="button">
+        <span aria-hidden="true">↻</span> Start a new round
+      </button>
+      <button class="secondary-button" id="resetScoresButton" type="button">
+        Reset all scores
+      </button>
+
+      <div class="panel-footer-note">
+        <span class="note-star" aria-hidden="true">✦</span>
+        <span id="tipText">Own the center early. It gives you the most ways to build a line.</span>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span class="footer-credit">Designed by <strong>Sun Wasif</strong></span>
+    </div>
+
+    <nav class="footer-links" aria-label="Developer links">
+      <a
+        class="social-link"
+        href="https://sunwasifprotfolio.netlify.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M2 12h20"></path>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span>Portfolio</span>
+      </a>
+      <a
+        class="social-link"
+        href="https://www.linkedin.com/in/wasif-mahammad-8426ba437"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+    </nav>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Help & Shortcuts Modal -->
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-inner">
+      <h2 class="dialog-title" id="helpTitle">How to Play</h2>
+      <p class="dialog-copy">
+        Take turns placing <strong>X</strong> and <strong>O</strong> on the 3 × 3 grid.
+        Connect three in a row horizontally, vertically, or diagonally to win the round.
+        Click the top-left logo anytime to load your custom <code>logo.jpg</code>.
+      </p>
+      <div class="shortcut-list">
+        <div class="shortcut"><span>Place mark</span><kbd>1–9</kbd></div>
+        <div class="shortcut"><span>New round</span><kbd>N</kbd></div>
+        <div class="shortcut"><span>Undo move</span><kbd>U</kbd></div>
+        <div class="shortcut"><span>Toggle sound</span><kbd>M</kbd></div>
+      </div>
+      <button class="primary-button" id="closeHelpButton" type="button">Got it</button>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
