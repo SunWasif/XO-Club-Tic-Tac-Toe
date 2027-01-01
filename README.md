@@ -79,3 +79,10 @@ Add your own gameplay screenshots to the `screenshots/` folder. For example:
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+
+## Screenshots
+
+### VS Computer Mode
+
+![XO Club - VS Computer](screenshots/vsComputer.png)
