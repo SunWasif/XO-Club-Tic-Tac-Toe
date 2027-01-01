@@ -84,5 +84,7 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE).
 ## Screenshots
 
 ### VS Computer Mode
-
 ![XO Club - VS Computer](screenshots/vsComputer.png)
+
+### 2 Players Mode
+![XO Club - 2 Players](screenshots/2player.png)
